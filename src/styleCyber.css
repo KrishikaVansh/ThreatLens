@@ -1,0 +1,402 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,300&display=swap');
+
+/* ─── CSS Variables ─────────────────────────────────────────── */
+:root {
+  --bg:           #080c14;
+  --surface:      #0d1525;
+  --border:       rgba(99, 179, 255, 0.08);
+  --accent-blue:  #38bdf8;
+  --accent-indigo:#818cf8;
+  --accent-green: #34d399;
+  --accent-amber: #fbbf24;
+  --accent-red:   #f87171;
+  --text-primary: #e2eaf4;
+  --text-muted:   #64748b;
+  --radius:       10px;
+  --font-display: 'Space Mono', monospace;
+  --font-body:    'DM Sans', sans-serif;
+  --content-width: 760px;
+  --page-pad-x:    clamp(20px, 5vw, 64px);
+}
+
+/* ─── Reset & Base ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  background-image:
+    linear-gradient(rgba(56,189,248,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56,189,248,0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ─── App Shell ─────────────────────────────────────────────── */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* ─── Navbar ────────────────────────────────────────────────── */
+.navbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+  background: rgba(8, 12, 20, 0.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0 var(--page-pad-x);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent-blue);
+  text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: color 0.2s, background 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+  background: rgba(56, 189, 248, 0.07);
+}
+
+/* ─── Page Layout ────────────────────────────────────────────
+   The key centering fix:
+   .page spans full width, but uses flex + align-items:center
+   so all children are centered. Each child is capped at
+   --content-width via the .page > * rule below.
+──────────────────────────────────────────────────────────── */
+.page {
+  flex: 1;
+  width: 100%;
+  padding: 64px var(--page-pad-x);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeUp 0.4s ease both;
+}
+
+/* Every direct child of .page is centered and width-capped */
+.page > * {
+  width: 100%;
+  max-width: var(--content-width);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Hero ──────────────────────────────────────────────────── */
+.hero {
+  margin-bottom: 40px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-indigo) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 14px;
+}
+
+.hero p {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+  font-weight: 300;
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+/* ─── Buttons ───────────────────────────────────────────────── */
+button {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+  border: none;
+  padding: 12px 28px;
+  color: #07090f;
+  border-radius: var(--radius);
+  cursor: pointer;
+  width: fit-content;
+  display: block;
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 18px rgba(56, 189, 248, 0.22);
+}
+
+button:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(56, 189, 248, 0.35);
+}
+
+button:active { transform: translateY(0); }
+
+/* ─── Card (Safety Tips) ────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-top: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-indigo));
+}
+
+.card h3 {
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  margin-bottom: 18px;
+}
+
+.card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card ul li {
+  font-size: 0.93rem;
+  color: var(--text-muted);
+  padding-left: 20px;
+  position: relative;
+  line-height: 1.5;
+}
+
+.card ul li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--accent-blue);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+/* ─── Page Headings ─────────────────────────────────────────── */
+.page > h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: -0.01em;
+  position: relative;
+}
+
+.page > h2::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-blue), var(--accent-indigo));
+  border-radius: 2px;
+}
+
+.page > p {
+  color: var(--text-muted);
+  line-height: 1.8;
+  font-size: 0.97rem;
+}
+
+/* ─── Form ──────────────────────────────────────────────────── */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: var(--content-width);
+  margin-top: 8px;
+}
+
+input, textarea {
+  font-family: var(--font-body);
+  font-size: 0.93rem;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-muted);
+}
+
+input:focus, textarea:focus {
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.07);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.6;
+}
+
+/* ─── Result Block ──────────────────────────────────────────── */
+.result {
+  margin-top: 24px;
+  padding: 28px 32px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  animation: fadeUp 0.35s ease both;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: var(--content-width);
+}
+
+.result h3 {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: 0.05em;
+}
+
+.result > p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  font-family: var(--font-display);
+}
+
+.result ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result ul li {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  padding-left: 18px;
+  position: relative;
+}
+
+.result ul li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  font-size: 0.7rem;
+  top: 3px;
+  opacity: 0.5;
+}
+
+/* Safe */
+.result.safe { background: rgba(52, 211, 153, 0.06); border-color: rgba(52, 211, 153, 0.2); }
+.result.safe::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent-green); }
+.result.safe h3 { color: var(--accent-green); }
+
+/* Suspicious */
+.result.suspicious { background: rgba(251, 191, 36, 0.06); border-color: rgba(251, 191, 36, 0.2); }
+.result.suspicious::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent-amber); }
+.result.suspicious h3 { color: var(--accent-amber); }
+
+/* High Risk */
+.result.highrisk { background: rgba(248, 113, 113, 0.06); border-color: rgba(248, 113, 113, 0.2); }
+.result.highrisk::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent-red); }
+.result.highrisk h3 { color: var(--accent-red); }
+
+/* ─── Footer ────────────────────────────────────────────────── */
+.footer {
+  width: 100%;
+  text-align: center;
+  padding: 20px var(--page-pad-x);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: rgba(8, 12, 20, 0.7);
+  opacity: 0.7;
+}
+
+/* ─── Tablet (768px) ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root { --page-pad-x: 32px; }
+  .page { padding-top: 48px; padding-bottom: 48px; }
+  .hero h1 { font-size: clamp(1.4rem, 5vw, 2rem); }
+  .card { padding: 22px 24px; }
+}
+
+/* ─── Mobile (480px) ────────────────────────────────────────── */
+@media (max-width: 480px) {
+  :root { --page-pad-x: 18px; }
+
+  .navbar { height: 56px; }
+  .nav-logo { font-size: 0.82rem; }
+  .nav-links a { padding: 5px 8px; font-size: 0.72rem; }
+
+  .page { padding-top: 36px; }
+  .card { padding: 18px; }
+  .result { padding: 18px; }
+
+  /* Full-width button on small screens */
+  .form button { width: 100%; text-align: center; }
+}
